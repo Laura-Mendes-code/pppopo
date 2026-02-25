@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>My Best Business</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f9;
+      color: #333;
+    }
+
+    header {
+      background: #004080;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    section {
+      display: none;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    form label {
+      margin-top: 10px;
+    }
+
+    form input, form button {
+      padding: 8px;
+      margin-top: 5px;
+    }
+
+    form button {
+      background: #004080;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    form button:hover {
+      background: #0066cc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background: #ddd;
+      margin-top: 20px;
+    }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <h1>conecta Moz</h1>
+    <nav>
+      <a href="#" onclick="mostrarSecao('inicio')">Início</a>
+      <a href="#" onclick="mostrarSecao('cadastro')">Cadastro</a>
+      <a href="#" onclick="mostrarSecao('sobre')">Sobre o Projeto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Página Inicial -->
+    <section id="inicio" class="active">
+      <h2>Bem-vindo ao conecta Moz</h2>
+      <p>Uma plataforma para conectar empresas e oportunidades de negócio.</p>
+    </section>
+
+    <!-- Página Cadastro -->
+    <section id="cadastro">
+      <h2>Cadastro de Empresas</h2>
+      <form id="formCadastro">
+        <label for="nome">Nome da Empresa:</label>
+        <input type="text" id="nome" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+
+        <label for="area">Área de Atuação:</label>
+        <input type="text" id="area" required>
+
+        <button type="submit">Cadastrar</button>
+      </form><img src="https://files.oaiusercontent.com/file-7B6Y6U7K6G6Y6G6Y6G6Y6G6" alt="Fundador" class="perfil-img">
+
+      <div id="resultado"></div>
+    </section>
+
+    <!-- Página Sobre -->
+    <section id="sobre">
+      <h2>Sobre o Projeto</h2>
+      <p>
+        O conecta Moz é uma iniciativa que busca aproximar empresas e investidores,
+        promovendo inovação, parcerias e crescimento sustentável.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 conecta Moz</p>
+  </footer>
+
+  <script>
+    // Função para alternar entre secções
+    function mostrarSecao(secaoId) {
+      const secoes = document.querySelectorAll("main section");
+      secoes.forEach(secao => secao.classList.remove("active"));
+      document.getElementById(secaoId).classList.add("active");
+    }
+
+    // Script do formulário
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("formCadastro");
+      const resultado = document.getElementById("resultado");
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nome = document.getElementById("nome").value;
+        const email = document.getElementById("email").value;
+        const area = document.getElementById("area").value;
+
+        resultado.innerHTML = `
+          <h3>Empresa cadastrada com sucesso!</h3>
+          <p><strong>Nome:</strong> ${nome}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Área:</strong> ${area}</p>
+        `;
+
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
+-
